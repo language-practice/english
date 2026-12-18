@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present Perfect Quest</title>
+<style>
+:root{--ink:#172e32;--muted:#607674;--paper:#f7f5eb;--surface:#fffefa;--line:#d5ded5;--teal:#10645c;--deep:#12433f;--lime:#d8ef90;--amber:#f6cb69;--red:#a33c36;--shadow:0 12px 30px #172e3210}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.63}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #347eeb;outline-offset:3px}button{transition:background .15s,transform .15s,border .15s}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit}h1,h2,h3,p{margin:0} .topbar{background:var(--deep);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #112c2730}
+.topinner{max-width:1260px;margin:auto;padding:13px 24px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;gap:11px;align-items:center}.brandmark{background:var(--lime);color:var(--deep);font:bold 20px/1 system-ui;padding:11px 9px;border-radius:10px;border:1px solid #fcffc8}.brand .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.75px;color:#c5e0cb}.brand h1{font-size:clamp(17px,2.1vw,25px);letter-spacing:-.7px;line-height:1.2}
+.topstats{display:flex;gap:16px;align-items:center}.topstat{min-width:80px;text-align:right}.topstat strong{font-size:18px;display:block;line-height:1.2}.topstat span{font-size:11px;color:#c9e6d5;text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.topbtn{background:var(--lime);color:var(--deep);border:1px solid var(--lime);padding:9px 13px;border-radius:9px;font-weight:650;white-space:nowrap}.topbtn:hover{background:#efffc2}
+.wrapper{max-width:1260px;margin:auto;padding:22px 24px 40px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:91px;max-height:calc(100dvh - 106px);overflow:auto;scrollbar-width:thin;scrollbar-color:#a1b5b0 transparent}
+.sidebar{padding:0 5px 8px 0}.sidebarHead{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}.sidebarHead h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}.mini{font-size:12px;color:var(--muted);font-weight:700}
+.missions{display:flex;flex-direction:column;gap:6px}.mission{padding:9px 10px;display:flex;align-items:center;gap:10px;min-height:54px;border:1px solid transparent;text-align:left;background:transparent;color:var(--ink);border-radius:11px;width:100%}.mission:hover{background:#e8eee1}.mission.active{border-color:#9fbbb1;background:#e8f1e7;box-shadow:0 2px 6px #203c3010}.mission .n{height:30px;width:30px;flex-shrink:0;border:1px solid #d1dcd2;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted);background:#fffaf0}.mission.active .n{background:var(--deep);color:white;border-color:var(--deep)}.mission.complete .n{background:var(--lime);border-color:#a8c85b;color:var(--deep)}.mtext{flex:1;min-width:0}.mtext b{display:block;font-size:14px;line-height:1.35;letter-spacing:-.1px}.mtext small{font-size:11px;color:var(--muted)}.mcount{font-size:11px;font-weight:750;color:var(--muted)}
+.mobileSelect{display:none}.main{min-width:0}.missionhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.stageLabel{color:var(--teal);font-size:12px;letter-spacing:1.35px;font-weight:850;text-transform:uppercase;margin-bottom:5px}.missionhead h2{font-size:clamp(28px,3.8vw,40px);line-height:1.14;letter-spacing:-1.6px}.progresspill{padding:8px 12px;border:1px solid #bed3c9;border-radius:99px;background:#e9f2e7;font-size:12px;color:var(--deep);font-weight:800;white-space:nowrap;margin-top:8px}
+.grammar{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}.grammarHead{display:flex;align-items:center;gap:9px;background:#dcebdd;padding:10px 16px;font-weight:800;font-size:14px;color:var(--deep)}.grammarHead .book{display:grid;place-items:center;min-width:23px;height:23px;font-size:15px;background:#fff9;border-radius:6px}.grammarBody{padding:14px 17px 15px}.grammarBody p{font-size:15px;line-height:1.55}.formula{font-size:14px;letter-spacing:.1px;font-weight:750;padding:10px 12px;background:#f0f3e7;border-radius:8px;margin:12px 0 10px;color:var(--deep);border-left:3px solid var(--teal)}.examples{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:14px;color:#405957}.example::before{content:"→ ";color:var(--teal);font-weight:850}.example{flex:1 1 200px}
+.challenge{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:19px 20px 17px;position:relative;min-height:250px}.questionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.questionhead .qnum{font-size:12px;font-weight:850;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.qkind{font-weight:750;font-size:11px;color:var(--deep);background:#eef1e5;padding:4px 9px;border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(var(--step-count,10),minmax(0,1fr));gap:5px;margin-bottom:17px}.step{height:8px;border-radius:5px;border:0;background:#e2e8de;padding:0;position:relative}.step::after{content:"";position:absolute;inset:-6px 0}.step.done{background:var(--teal)}.step.missed{background:#d37d6f}.step.current{outline:2px solid var(--ink);outline-offset:2px}
+.prompt{font-size:clamp(18px,2.25vw,25px);font-weight:720;letter-spacing:-.42px;line-height:1.4;margin-bottom:15px;white-space:pre-line}.blank{color:var(--teal);font-weight:900;letter-spacing:2px}.choices{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.choice{padding:12px 12px;background:#fff;border:1.5px solid #c8d7ce;border-radius:10px;text-align:left;min-height:55px;display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:650;overflow-wrap:anywhere;line-height:1.35}.choice .letter{background:#eff3ea;display:grid;place-items:center;min-width:24px;height:24px;border-radius:5px;font-weight:800;font-size:12px;color:#60756f}.choice:hover:not(:disabled){border-color:var(--teal);background:#f6f9ee}.choice.selected{border-color:var(--teal);background:#dfefdf;box-shadow:0 0 0 1px var(--teal)}.choice.correct{border-color:var(--teal);background:#e0f0d7}.choice.wrong{border-color:#bb5d53;background:#fbe8e2}.choice:disabled{opacity:1}.answerlabel{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:7px;display:block}.fill{width:100%;border:1.5px solid #c4d2c8;border-radius:10px;background:white;padding:13px 14px;color:var(--ink);min-height:53px}.fill:focus{border-color:var(--teal);outline:2px solid #b5d7b6}.fill.correct{background:#e2f0d9;border-color:var(--teal)}.fill.wrong{background:#fbe8e2;border-color:#bb5d53}.inputhint{font-size:12px;color:var(--muted);margin-top:7px}
+.verb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.verbnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 11px;background:#eef3e7;border-radius:9px}.verbnav label{font-size:13px;color:var(--deep);font-weight:750}.verbnav select{border:1px solid #b5caba;border-radius:7px;background:#fff;color:var(--ink);padding:6px 9px;width:min(210px,60%);font-size:14px}.wordbank,.sentence{display:flex;flex-wrap:wrap;gap:6px}.sentence{min-height:59px;background:#f0f4eb;border:1.5px dashed #adc7b8;border-radius:10px;padding:8px;margin-bottom:10px;align-content:center;align-items:center}.wordbank{min-height:50px;align-content:center}.word{border:1px solid #b6c8bd;background:white;color:var(--ink);padding:9px 12px;border-radius:9px;box-shadow:0 2px 1px #244a3020;font-weight:650;font-size:15px}.word:hover:not(:disabled){border-color:var(--teal);background:#e2efde}.sentence .word{border-color:#9ebcac;background:#fafff7}.sentence .placeholder{font-size:13px;color:var(--muted);padding-left:5px}.word:disabled{opacity:1}.orderTools{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.textbtn{background:none;border:0;padding:3px 0;text-decoration:underline;color:var(--teal);font-size:13px;font-weight:750}.feedback{margin-top:14px;padding:12px 14px;border-radius:9px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.feedback.good{background:#e4f0d9;color:#215448;border-left:4px solid var(--teal)}.feedback.bad{background:#fae9e3;color:#76372a;border-left:4px solid #ba6051}.feedback b{display:block;margin-bottom:3px}
+.controls{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}.controlgroup{display:flex;gap:7px;align-items:center}.button{border:1px solid #bdcdc3;border-radius:9px;padding:10px 14px;color:var(--deep);background:var(--surface);font-weight:750;font-size:14px;min-height:43px}.button:hover:not(:disabled){background:#e5eee0}.primary{background:var(--deep);color:white;border-color:var(--deep);padding:10px 18px}.primary:hover:not(:disabled){background:#1d6b5b}.ghost{border:none;background:none;padding:7px 8px;color:var(--muted);font-size:13px}.ghost:hover{background:#f0f3e7}.gold{background:var(--amber);border-color:#d8a94d;color:#423a18}.gold:hover:not(:disabled){background:#f9d984}
+.reference{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 108px)}.refhead{background:#e3eddf;border-bottom:1px solid var(--line);padding:15px 15px 11px}.refhead h2{font-size:19px;letter-spacing:-.5px}.refhead p{font-size:12px;color:#48635a;margin-top:3px}.search{margin-top:11px;width:100%;padding:9px 11px;border:1px solid #aebfb2;border-radius:8px;background:#fff;color:var(--ink);font-size:14px}.refscroll{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#b3c2b4 transparent}.refscroll table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.35;table-layout:fixed;overflow-wrap:anywhere}.refscroll th{position:sticky;top:0;background:#f4f4e9;text-align:left;font-weight:800;padding:10px 8px;color:var(--muted);z-index:1}.refscroll th:last-child{background:#e4ead5;color:var(--deep)}.refscroll td{padding:8px;border-bottom:1px solid #e6e9df}.refscroll tr:nth-child(even){background:#f9f9f1}.refscroll td:last-child{font-weight:750;color:var(--teal);background:#eef3e7}.refFoot{padding:9px 12px;color:var(--muted);font-size:11px;background:#f8f8ee;border-top:1px solid var(--line)}.refpanel{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(440px,100%);height:100dvh;max-height:100dvh;max-width:100%;border:0;background:var(--surface);color:var(--ink);box-shadow:-12px 0 42px #172e3238;overflow:hidden}.refpanel::backdrop{background:#17363491}.refpanel[open]{animation:slideIn .2s ease-out}.refpanel .reference{height:100%;max-height:100%;border-radius:0;border:0;box-shadow:none}.refpanel .refhead{padding:18px 17px 14px}.refpanel .refscroll table{font-size:14px}.refpanel .refscroll td,.refpanel .refscroll th{padding:11px 9px}.closeRef{float:right;background:var(--surface);border:1px solid #b5caba;font-size:13px;font-weight:750;color:var(--deep);padding:7px 10px;border-radius:8px;line-height:1.2}.closeRef:hover{background:var(--lime)}@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.summary{text-align:center;padding:24px 16px 10px}.seal{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:var(--lime);font-size:36px;margin:0 auto 13px;color:var(--deep)}.summary h3{font-size:27px;letter-spacing:-.7px}.summary p{margin:8px auto 16px;max-width:460px;color:var(--muted)}.summaryStats{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:380px;margin:16px auto}.summaryStats>div{background:#eff3e8;border-radius:10px;padding:12px}.summaryStats strong{font-size:28px;display:block;line-height:1.3}.summaryStats span{font-size:12px;color:var(--muted);font-weight:700}.summaryActions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.speech{margin-top:15px;padding:13px 15px;background:#f4edd5;border:1px solid #e0d2a3;border-radius:10px;text-align:left;font-size:14px;color:#4f4d36}.speech b{display:block;margin-bottom:4px}.footbar{display:flex;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:12px;gap:10px;align-items:center}.footbar button{font-size:12px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.confetti i{position:absolute;top:-20px;width:10px;height:17px;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translateY(115vh) rotate(600deg);opacity:0}}
+@media(min-width:1450px){.wrapper{grid-template-columns:255px minmax(0,1fr)}.refscroll table{font-size:13px}}
+@media(max-width:1150px){.wrapper{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:18px}.mission{padding:8px 6px;gap:6px}.mtext b{font-size:13px}.mission .n{width:26px;height:26px}.mcount{display:none}.refhead{padding:12px}.refscroll td,.refscroll th{padding:7px 5px}.topinner{padding:12px 18px}}
+@media(max-width:900px){.wrapper{grid-template-columns:180px minmax(0,1fr);gap:17px;padding:18px}.sidebar{top:85px}.topstats{gap:12px}}
+@media(max-width:620px){.steps{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:13px}.wrapper{display:block;padding:13px 12px 30px}.topinner{padding:10px 12px;gap:8px}.brand{gap:8px}.brandmark{font-size:16px;padding:8px 7px}.brand .eyebrow{font-size:8px;letter-spacing:1px}.brand h1{font-size:16px;letter-spacing:-.4px}.topstats{gap:7px}.topstat{min-width:0}.topstat strong{font-size:15px}.topstat span{font-size:9px;letter-spacing:0}.topstat:nth-child(2){display:none}.topbtn{padding:7px 8px;font-size:12px}.sidebar{display:none}.mobileSelect{display:block;margin-bottom:15px}.mobileSelect select{width:100%;padding:10px;background:var(--surface);border:1px solid #b7c8bb;color:var(--ink);border-radius:9px;font-weight:700;font-size:14px}.missionhead h2{font-size:31px}.stageLabel{font-size:10px}.progresspill{font-size:11px;padding:6px 9px}.grammarBody{padding:12px 13px}.grammarHead{padding:9px 13px}.grammarBody p{font-size:14px}.formula{font-size:12px}.examples{font-size:13px}.challenge{padding:16px 14px}.choices{grid-template-columns:1fr}.prompt{font-size:20px}.choice{min-height:48px}.footbar{flex-wrap:wrap}.controls{gap:5px}.button{padding:9px 11px;font-size:13px}.primary{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+<div class="brand"><div class="brandmark" aria-hidden="true">V3</div><div><div class="eyebrow">Grammar game • A2–B1</div><h1>Present Perfect Quest</h1></div></div>
+<div class="topstats"><div class="topstat"><strong id="score">0 / 210</strong><span>Correct</span></div><div class="topstat"><strong id="completed">0 / 14</strong><span>Missions</span></div><button id="openRef" class="topbtn" type="button" aria-controls="refpanel" aria-haspopup="dialog" aria-expanded="false">Irregular verbs ↗</button></div>
+</div></header>
+<div class="wrapper">
+<nav class="sidebar" aria-label="Missions"><div class="sidebarHead"><h2>Choose a mission</h2><span class="mini" id="navProgress"></span></div><div id="missionNav" class="missions"></div></nav>
+<main class="main">
+<div class="mobileSelect"><label class="answerlabel" for="mobileMission">Choose a mission</label><select id="mobileMission"></select></div>
+<div class="missionhead"><div><div id="stageLabel" class="stageLabel"></div><h2 id="missionTitle"></h2></div><span class="progresspill" id="levelScore"></span></div>
+<section class="grammar" aria-labelledby="grammarTitle"><div class="grammarHead"><span class="book" aria-hidden="true">▤</span><h3 id="grammarTitle" style="font-size:inherit">Grammar reminder</h3></div><div id="grammarBody" class="grammarBody"></div></section>
+<section class="challenge" id="challenge" aria-label="Exercise"></section>
+<div class="footbar"><span id="saveStatus">Progress saves on this device.</span><button class="textbtn" id="resetAll">Reset all progress</button></div>
+</main>
+<dialog class="refpanel" id="refpanel" aria-labelledby="refTitle"><div class="reference"><div class="refhead"><button id="closeRef" type="button" class="closeRef" aria-label="Close irregular verbs" autofocus>Close ×</button><h2 id="refTitle">Irregular verbs</h2><p>Use V3 to build the present perfect.</p><input class="search" id="verbSearch" type="search" placeholder="Search any verb form…" aria-label="Search any verb form"></div><div class="refscroll" id="refscroll"><table><thead><tr><th>Infinitive<br>V1</th><th>Past simple<br>V2</th><th>Past participle<br>V3</th></tr></thead><tbody id="verbRows"></tbody></table></div><div class="refFoot" id="verbCount"></div></div></dialog>
+</div>
+<script>
+const mc=(p,o,a,e)=>({type:"choice",p,o,a,e});
+const fill=(p,a,e,h="Type the missing words.")=>({type:"fill",p,a,e,h});
+const order=(p,a,e)=>({type:"order",p,a,e,words:a.replace(/[?.!]$/,"").split(" ").concat(a.endsWith("?")?["?"]:[])});
+const levels=[
+ {title:"Have or has?",icon:"01",focus:"Build the tense",rule:"Use <b>have</b> with I, you, we and they. Use <b>has</b> with he, she and it. Always follow it with the past participle (V3).",formula:"Subject + have / has + V3",examples:["I have finished my project.","She has finished her project."],speak:"Tell your partner one thing you have done today.",q:[
+ mc("I ___ packed my schoolbag.",["have","has","am"],"have","I takes have."),
+ mc("Mia ___ lost her keys.",["have","has","is"],"has","Mia = she, so use has."),
+ mc("The children ___ cleaned their classroom.",["has","are","have"],"have","The children = they."),
+ mc("Our dog ___ eaten all the food.",["has","have","is"],"has","Our dog = it."),
+ mc("You ___ made a mistake.",["has","have","did"],"have","You takes have."),
+ mc("My parents ___ bought a new sofa.",["have","has","are"],"have","My parents = they."),
+ mc("This computer ___ stopped working.",["have","has","is"],"has","This computer = it."),
+ mc("We ___ completed the puzzle.",["has","have","were"],"have","We takes have."),
+ mc("Jack and Emma ___ arrived.",["has","have","are"],"have","Two people form a plural subject."),
+ mc("My brother ___ forgotten his password.",["have","has","does"],"has","My brother = he.")
+ ]},
+ {title:"The third form",icon:"02",focus:"Past participles",rule:"Regular verbs usually form V3 with -ed (work → worked). Irregular verbs have special forms. The past simple (V2) and V3 are sometimes the same (buy → bought → bought), but sometimes different (write → wrote → written).",formula:"have / has + V3 (not necessarily V2)",examples:["We have bought some tickets.","He has written a message."],speak:"Choose five irregular verbs from the reference list and say all three forms.",q:[
+ mc("I have ___ my homework. (do)",["did","done","do"],"done","do — did — done"),
+ mc("She has ___ a photo. (take)",["took","taken","taked"],"taken","take — took — taken"),
+ mc("They have ___ their lunch. (eat)",["ate","eaten","eated"],"eaten","eat — ate — eaten"),
+ mc("He has ___ his bike. (fix)",["fixed","fix","fixen"],"fixed","Fix is regular: fix — fixed — fixed."),
+ mc("We have ___ a new game. (buy)",["buyed","bought","buy"],"bought","buy — bought — bought"),
+ mc("The glass has ___. (break)",["broke","broken","breaked"],"broken","break — broke — broken"),
+ mc("You have ___ my phone! (find)",["finded","found","find"],"found","find — found — found"),
+ mc("The teacher has ___ the lesson. (start)",["started","start","starten"],"started","Start is a regular verb."),
+ fill("He has ___ three emails. (write)","written","write — wrote — written"),
+ fill("I have ___ my favourite film twice. (see)","seen","see — saw — seen")
+ ]},
+ {title:"What has happened?",icon:"03",focus:"A result now",rule:"Use the present perfect for a past action that has a result in the present. The exact past time is not the focus. Make a positive sentence with have/has + past participle.",formula:"PAST EVENT → RESULT NOW",examples:["I have dropped my phone. (It is on the floor now.)","She has opened the window. (It is open now.)"],speak:"Look around the classroom. Describe two changes that have happened.",q:[
+ fill("The floor is wet. Someone ___ water on it. (spill)",["has spilled","has spilt"],"The water is still on the floor; someone takes has."),
+ fill("My room is tidy now. I ___ it. (clean)","have cleaned","The cleaning is finished and the room is tidy now."),
+ fill("Ben can't find his wallet. He ___ it. (lose)","has lost","The wallet is missing now."),
+ fill("The window is shut. Sara ___ it. (close)","has closed","Sara = she; the result is a closed window."),
+ fill("The bus is here now. It ___. (arrive)","has arrived","The bus has arrived and is here."),
+ fill("I know the answer now. I ___ the book. (read)","have read","Read has the same spelling in all three forms."),
+ fill("There is no cake left. The boys ___ it all. (eat)","have eaten","The boys = they; eat → eaten."),
+ fill("The lights are off. Dad ___ them off. (turn)","has turned","The result is that the lights are off."),
+ fill("We can play the game now. We ___ it. (download)","have downloaded","Download is regular; we takes have."),
+ fill("Ella's cup is in pieces. She ___ it. (break)","has broken","Break → broken; the cup is broken now.")
+ ]},
+ {title:"Make it negative",icon:"04",focus:"Haven't / hasn't",rule:"To make the present perfect negative, put not immediately after have/has: have not (haven't) or has not (hasn't). The main verb still uses V3.",formula:"Subject + haven't / hasn't + V3",examples:["They haven't finished the test.","He hasn't found his glasses."],speak:"Tell a partner three things you haven't done today.",q:[
+ fill("I ___ my homework. (not / do)","have not done","I haven't done = I have not done."),
+ fill("Lucas ___ his room. (not / tidy)","has not tidied","Lucas uses hasn't; tidy → tidied."),
+ fill("We ___ the new teacher. (not / meet)","have not met","Meet → met → met."),
+ fill("She ___ the message. (not / read)","has not read","She hasn't read: has not + V3."),
+ fill("They ___ the tickets. (not / buy)","have not bought","They takes have not; buy → bought."),
+ order("Put the words in order.","The train has not arrived.","The negative goes after has."),
+ order("Put the words in order.","I have not seen that film.","Use have not + seen."),
+ order("Put the words in order.","He has not eaten breakfast.","Has not + eaten makes the negative."),
+ mc("Which sentence is correct?",["She hasn't went home.","She hasn't gone home.","She doesn't gone home."],"She hasn't gone home.","Go → went → gone. Use gone."),
+ mc("Which sentence is correct?",["We haven't lost our keys.","We hasn't lost our keys.","We haven't lose our keys."],"We haven't lost our keys.","We + haven't + lost.")
+ ]},
+ {title:"Ask a question",icon:"05",focus:"Questions and replies",rule:"Move have or has before the subject. Use V3 after the subject. For a short answer, repeat have/has, not the main verb. With a question word, put it first.",formula:"Have / Has + subject + V3 ... ?",examples:["Have you finished? — Yes, I have.","Where has he gone? — To the library."],speak:"Ask your partner two questions about today's activities. Answer with a short answer.",q:[
+ order("Build a question.","Have you finished your homework?","Have comes before you."),
+ order("Build a question.","Has Mia found her phone?","Mia = she, so begin with Has."),
+ order("Build a question.","Have they cleaned the kitchen?","They takes have."),
+ order("Build a question.","What has he bought?","What comes first, then has + he + bought."),
+ order("Build a question.","Where have you put the keys?","Where + have + you + put."),
+ order("Build a question.","Has the bus arrived?","The bus = it; use has."),
+ mc("Have you sent the email? — Yes, ___.",["I did","I have","I am"],"I have","A short reply repeats have."),
+ mc("Has Nora called you? — No, ___.",["she hasn't","she isn't","she didn't"],"she hasn't","Repeat has in the negative."),
+ mc("Have the players left? — No, ___.",["they hasn't","they haven't","they aren't"],"they haven't","They takes have, so use haven't."),
+ mc("Which question is correct?",["Has Leo broke his arm?","Has Leo broken his arm?","Leo has broken his arm?"],"Has Leo broken his arm?","Question form: Has + subject + broken.")
+ ]},
+ {title:"Just, already, yet",icon:"06",focus:"Timing words",rule:"Just means a very short time ago. Already means something has happened before now (often earlier than expected). Put just/already between have/has and V3. Yet means up to now; it usually goes at the end of questions and negative sentences.",formula:"have/has + just/already + V3  |  ... yet?",examples:["I've just woken up.","She has already finished.","Have you called him yet? — Not yet."],speak:"Compare what you have already done today and what you haven't done yet.",q:[
+ mc("The film ended a minute ago. It has ___ finished.",["yet","just","never"],"just","Just means a very short time ago."),
+ mc("It's only 7 a.m., but I've ___ finished my assignment.",["yet","ever","already"],"already","The assignment is finished earlier than expected."),
+ mc("We haven't had dinner ___.",["already","yet","just"],"yet","Yet goes at the end of a negative sentence."),
+ mc("Has your parcel arrived ___?",["yet","never","just"],"yet","Yet is natural at the end of a question."),
+ order("The team won the match a moment ago. Build a present perfect sentence.","The team has just won the match.","Put just after has."),
+ order("She finished the project earlier than expected.","She has already finished the project.","Already comes before V3."),
+ order("He still needs to send a message.","He has not sent the message yet.","Yet goes last."),
+ order("Ask whether they have completed the task.","Have they completed the task yet?","Have + they + completed + yet."),
+ fill("My sister has ___ her breakfast. (just / eat)","just eaten","Just goes before the past participle eaten."),
+ fill("We ___ the tickets yet. (not / book)","have not booked","Use have not booked + yet."),
+ mc("I can't talk now. I've ___ walked through the door, and I'm taking off my shoes.",["just","yet","never"],"just","Just means something happened a very short time ago."),
+ mc("You don't need to wash the dishes. I've ___ washed them.",["yet","already","ever"],"already","Already tells us the job is done before now."),
+ mc("The school bus hasn't arrived ___.",["already","just","yet"],"yet","Yet comes at the end of a negative sentence."),
+ mc("Have you received your exam results ___?",["yet","never","just"],"yet","Yet comes at the end of a question about whether something has happened."),
+ fill("Leo has ___ his keys. He found them a few seconds ago. (just / find)","just found","Put just after has and use the past participle found."),
+ fill("We don't need to buy any milk. Dad ___ some. (already / buy)","has already bought","Dad takes has; already comes before bought."),
+ fill("Ella still needs to finish her lunch. She ___ it yet. (not / finish)","has not finished","Use hasn't / has not + finished, followed by yet."),
+ fill("The rain has ___. It stopped a moment ago. (just / stop)","just stopped","Use just + stopped for something that happened a moment ago."),
+ order("Ask whether your friend has sent the invitation.","Have you sent the invitation yet?","Have + you + sent + yet + question mark."),
+ order("The children finished tidying before you expected.","The children have already tidied their room.","Use have + already + tidied.")
+ ]},
+ {title:"Ever or never?",icon:"07",focus:"Life experiences",rule:"Use the present perfect for experiences from the past up to now when no finished past time is given. Ever means at any time in your life (usually in questions); never means at no time. Use never with a positive have/has (not haven't never). Once = one time; twice = two times.",formula:"Have/Has + subject + ever + V3?  |  have/has + never + V3",examples:["Have you ever ridden a horse?","I've never tried skiing.","She's visited Norway twice."],speak:"Ask three classmates about interesting experiences. Report one answer.",q:[
+ mc("Have you ___ climbed a mountain?",["yet","ever","never"],"ever","Ever asks about any time in your life."),
+ mc("I've ___ tried sushi. This will be my first time.",["already","ever","never"],"never","Never means not at any time."),
+ mc("My uncle has visited Italy ___. (two times)",["once","twice","never"],"twice","Twice means two times."),
+ fill("Have you ever ___ a famous person? (meet)","met","Meet → met → met."),
+ fill("She has never ___ a plane. (fly in)","flown in","Fly → flew → flown."),
+ fill("Have your friends ever ___ a cooking competition? (win)","won","Win → won → won."),
+ order("Ask someone about an experience.","Have you ever slept in a tent?","Ever goes after the subject, before V3."),
+ order("Describe an experience you have not had.","I have never ridden a horse.","Never goes between have and ridden."),
+ mc("Which sentence is correct?",["I haven't never eaten sushi.","I have never eaten sushi.","I have never ate sushi."],"I have never eaten sushi.","Never already makes the meaning negative."),
+ mc("Have you ever visited Berlin? — Yes, ___.",["I have, once","I has, once","I am, once"],"I have, once","Use have in the short answer.")
+ ]},
+ {title:"Been or gone?",icon:"08",focus:"Where are they now?",rule:"Has/have gone to a place means someone has left and is still away (or on the way). Has/have been to a place means the person has visited and returned, or has that experience.",formula:"GONE → away now   |   BEEN → visited / returned",examples:["He's gone to the gym. He isn't here.","He's been to the gym. Now he's back."],speak:"Pretend you are answering the phone. Explain where someone has gone. Then describe a place you have been to.",q:[
+ mc("Is Alice here? — No, she's ___ to the supermarket.",["been","gone"],"gone","Alice is away now."),
+ mc("Welcome home! Have you ___ to the beach?",["gone","been"],"been","The person has returned."),
+ mc("I've ___ to Sweden three times.",["gone","been"],"been","This describes life experience."),
+ mc("The boys aren't here. They've ___ to football practice.",["been","gone"],"gone","They are still away."),
+ mc("Which form describes the experience of visiting a music festival and returning? I have ___ to a music festival.",["gone","been"],"been","Been is natural for a past visit/life experience."),
+ mc("Mum has ___ to work. She won't be back until six.",["been","gone"],"gone","Mum is not back yet."),
+ mc("We're home now. We've ___ to the cinema.",["been","gone"],"been","The speakers have returned."),
+ mc("He has ___ to the dentist. His appointment is happening now.",["gone","been"],"gone","He is still away."),
+ mc("How many countries have you ___ to?",["been","gone"],"been","This asks about places visited."),
+ mc("Where's Olivia? She's ___ out for a walk.",["been","gone"],"gone","Olivia is out now.")
+ ]},
+ {title:"Still true now",icon:"09",focus:"Duration • present perfect simple",rule:"Use the present perfect when a state or situation began in the past and continues now. The present simple describes the present; it does not express a time period from the past to now. Use have been, have known, have had, have lived, etc.",formula:"Past ━━━━━━━━━ Now  |  have / has + V3",examples:["I live in Aarhus. → I've lived there for two years.","I know Kim. → I've known Kim since 2020."],speak:"Tell a partner how long you have lived in your town or known a friend.",q:[
+ fill("I know Lea. I ___ her for three years. (know)","have known","Knowing Lea began in the past and continues."),
+ fill("Milo is ill. He ___ ill since Monday. (be)","has been","Milo has been ill from Monday to now."),
+ fill("We have a dog. We ___ it since March. (have)","have had","Have → had → had."),
+ fill("My grandparents are married. They ___ married for 40 years. (be)","have been","They are still married."),
+ fill("I live here. I ___ here since 2021. (live)","have lived","The situation began in the past and is still true."),
+ mc("Nina is my cousin. I ___ her very well.",["know","have known"],"know","This describes the present, without a duration."),
+ mc("Nina is my cousin. I ___ her all my life.",["know","have known"],"have known","All my life indicates duration up to now."),
+ mc("We ___ at home at the moment.",["are","have been"],"are","At the moment describes the present location."),
+ mc("We ___ at home for the last two hours.",["are","have been"],"have been","The two hours lead up to now."),
+ order("Ask about the duration of a friendship.","How long have you known Max?","How long + have + you + known."),
+ fill("I have a new phone. I ___ it for six months. (have)","have had","Having the phone began six months ago and continues now."),
+ fill("Sofia knows her neighbours. She ___ them since 2020. (know)","has known","Sofia takes has; know → known."),
+ fill("The library is closed. It ___ closed since Tuesday. (be)","has been","The library has remained closed up to now."),
+ fill("They own this flat. They ___ it for ten years. (own)","have owned","Ownership started in the past and continues."),
+ fill("Oliver likes football. He ___ it since he was little. (like)","has liked","Use has liked for a preference that continues from childhood to now."),
+ fill("My sister lives in Odense. She ___ there for four years. (live)","has lived","Present perfect simple: has lived for four years."),
+ mc("I ___ two brothers.",["have","have had"],"have","Use present simple to describe a present situation without a duration."),
+ mc("This is my favourite book. I ___ it since last summer.",["own","have owned"],"have owned","Since last summer shows how long the situation has continued."),
+ mc("The school ___ open for 30 years and it is still open.",["is","has been"],"has been","Use has been for a state continuing from the past to now."),
+ order("Ask how long someone has had their bicycle.","How long have you had your bicycle?","How long + have + you + had + question mark.")
+ ]},
+ {title:"How long?",icon:"10",focus:"Present perfect continuous",rule:"For an activity that started in the past and is still going on, often use have/has + been + -ing. Ask How long have/has ... been ...ing? Use present perfect simple for states such as know, be and have (possess). Both simple and continuous can be possible with some verbs such as live and work.",formula:"have / has + been + verb-ing",examples:["We've been waiting for 20 minutes.","How long has she been studying?","I've known her for years."],speak:"Ask a partner how long they have been learning English, playing a sport or practising a hobby.",q:[
+ fill("I started working an hour ago and I'm still working. I ___ for an hour. (work)","have been working","An ongoing activity: have been + working."),
+ fill("It started raining at noon and may not stop soon. It ___ since noon. (rain)","has been raining","It + has been + raining."),
+ fill("We are still in the queue. We ___ for half an hour. (wait)","have been waiting","The waiting is continuing."),
+ fill("Ali is still reading. He ___ for 30 minutes. (read)","has been reading","Use has been + reading for the ongoing activity."),
+ fill("They are still playing tennis. They ___ for two hours. (play)","have been playing","They + have been + playing."),
+ order("Ask how long someone has been learning English.","How long have you been learning English?","Use How long + have + subject + been + -ing."),
+ order("Ask about the length of the ongoing activity.","How long has she been running?","She takes has been running."),
+ mc("I ___ my best friend since I was six.",["have been knowing","have known","am knowing"],"have known","Know is a state verb; use the simple form."),
+ mc("How long ___ you ___ watching TV? (Choose the two missing words.)",["are / been","have / been","has / be"],"have / been","Have you been watching?"),
+ mc("It's still snowing. It ___ all morning.",["has been snowing","is snowing since","has snow"],"has been snowing","The action continues from earlier this morning.")
+ ]},
+ {title:"For or since?",icon:"11",focus:"Time periods and starting points",rule:"Use for with a length of time. Use since with a starting point (a date, time or event). Both can describe time continuing up to now.",formula:"FOR + duration   |   SINCE + starting point",examples:["for six weeks • for ten minutes","since July • since 9 o'clock • since I arrived"],speak:"Make three true sentences using for and three using since.",q:[
+ mc("We've been here ___ ten minutes.",["for","since"],"for","Ten minutes is a length of time."),
+ mc("I've known her ___ primary school.",["for","since"],"since","Primary school marks the starting point."),
+ mc("He's lived in this town ___ 2019.",["for","since"],"since","2019 is a starting year."),
+ mc("They've played together ___ five years.",["for","since"],"for","Five years is a duration."),
+ mc("I've had this jacket ___ my birthday.",["for","since"],"since","My birthday is a starting event."),
+ mc("She's been practising ___ two hours.",["for","since"],"for","Two hours measures time."),
+ mc("The shop has been closed ___ last Friday.",["for","since"],"since","Last Friday is a starting day."),
+ mc("We've been friends ___ a long time.",["for","since"],"for","A long time describes a period."),
+ mc("It has been windy ___ we arrived.",["for","since"],"since","We arrived identifies the starting event."),
+ mc("I've been awake ___ 6 a.m.",["for","since"],"since","6 a.m. is a time point."),
+ mc("We've been waiting for the bus ___ half an hour.",["for","since"],"for","Half an hour is a duration."),
+ mc("The baby has been asleep ___ this morning.",["for","since"],"since","This morning identifies the starting point."),
+ mc("I've had my phone ___ a few months.",["for","since"],"for","A few months describes a length of time."),
+ mc("My friend has lived here ___ last summer.",["for","since"],"since","Last summer marks when the situation began."),
+ mc("The swimming pool has been closed ___ a whole week.",["for","since"],"for","A whole week measures how long the pool has been closed."),
+ mc("I've known my best friend ___ I was seven.",["for","since"],"since","I was seven describes the starting point."),
+ mc("They have been together ___ two and a half years.",["for","since"],"for","Two and a half years is a length of time."),
+ mc("We haven't seen our cousins ___ Christmas.",["for","since"],"since","Christmas is the starting event."),
+ mc("It has been cold ___ several days.",["for","since"],"for","Several days describes a period of time."),
+ mc("She has wanted to visit London ___ ages.",["for","since"],"for","Ages means a very long period of time.")
+ ]},
+ {title:"Ago or up to now?",icon:"12",focus:"Past simple vs present perfect",rule:"Ago means before now and normally goes with the past simple: I arrived two hours ago. For/since with present perfect describe a situation that continues now. A finished past time (yesterday, last week, two days ago) normally takes past simple, not present perfect.",formula:"PAST SIMPLE + time ago   |   PRESENT PERFECT + for / since",examples:["I started this course three months ago.","I've been on this course for three months."],speak:"Tell your partner when you started a hobby, then how long you have done it.",q:[
+ mc("I got this bicycle two years ___.",["for","since","ago"],"ago","A finished past event: got + ago."),
+ mc("I've had this bicycle ___ two years.",["ago","for","since"],"for","The two years continue up to now."),
+ mc("We moved here five months ___.",["since","ago","for"],"ago","Moved is past simple; ago points to a finished time."),
+ mc("We have lived here ___ five months.",["ago","since","for"],"for","Five months is a duration up to now."),
+ mc("I ___ my homework yesterday.",["have done","did","have been doing"],"did","Yesterday is a finished past time."),
+ mc("I can't go out yet. I ___ my homework.",["hasn't finished","haven't finished","haven't finish"],"haven't finished","The unfinished action matters now. Finished is V3."),
+ mc("She started learning French ___ 2022.",["for","ago","in"],"in","A finished starting event uses past simple + in 2022."),
+ mc("She has been learning French ___ 2022.",["since","ago","for"],"since","2022 is a starting point."),
+ fill("He bought the laptop three weeks ago. He still has it. He ___ the laptop for three weeks. (have)","has had","A continuing state uses has had + for."),
+ fill("We arrived at school an hour ago and are still here. We ___ here for an hour. (be)","have been","The state of being here continues to now.")
+ ]},
+ {title:"Final quest",icon:"13",focus:"Mixed review",rule:"Choose the structure by meaning: a result now, a life experience, or a situation continuing to now → present perfect. For a finished past time use past simple. Remember the correct auxiliary, V3, word order and time expressions.",formula:"have / has + V3   |   have / has + been + -ing",examples:["I've lost my pen. • Have you ever skated?","She hasn't replied yet. • We have lived here since May.","I lost my pen yesterday."],speak:"Interview your partner about an experience. Ask a past-simple follow-up question, then report back to the class.",q:[
+ fill("The door is open. Someone ___ it. (open)","has opened","The result now is an open door."),
+ fill("I can't find my glasses. I ___ them. (lose)","have lost","I + have + lost."),
+ order("Ask a friend about a life experience.","Have you ever broken a bone?","Have you ever + broken."),
+ order("Ask whether the pizza has arrived.","Has the pizza arrived yet?","Has + subject + V3 + yet."),
+ mc("Jon is away at the library. He has ___ to the library.",["been","gone"],"gone","He's not back."),
+ mc("My parents have lived here ___ I was born.",["for","since","ago"],"since","I was born marks the start."),
+ mc("I ___ this book last weekend.",["have read","read","has read"],"read","Last weekend is a finished past time."),
+ fill("The lesson started 15 minutes ago and is still going. The teacher ___ for 15 minutes. (talk)","has been talking","Use continuous for the ongoing activity."),
+ fill("She has ___ the window. (just / close)","just closed","Just goes after has and before V3."),
+ mc("Which sentence is correct?",["I have known him for six years.","I know him since six years.","I have been knowing him for six years."],"I have known him for six years.","Use present perfect simple for know + duration.")
+ ]}
+];
+const verbs=`be|was/were|been
+beat|beat|beaten
+become|became|become
+begin|began|begun
+bite|bit|bitten
+blow|blew|blown
+break|broke|broken
+bring|brought|brought
+build|built|built
+burn|burned/burnt|burned/burnt
+buy|bought|bought
+catch|caught|caught
+choose|chose|chosen
+come|came|come
+cost|cost|cost
+cut|cut|cut
+do|did|done
+draw|drew|drawn
+dream|dreamed/dreamt|dreamed/dreamt
+drink|drank|drunk
+drive|drove|driven
+eat|ate|eaten
+fall|fell|fallen
+feel|felt|felt
+fight|fought|fought
+find|found|found
+fly|flew|flown
+forget|forgot|forgotten
+get|got|got
+give|gave|given
+go|went|gone
+grow|grew|grown
+hang|hung|hung
+have|had|had
+hear|heard|heard
+hide|hid|hidden
+hit|hit|hit
+hold|held|held
+hurt|hurt|hurt
+keep|kept|kept
+know|knew|known
+learn|learned/learnt|learned/learnt
+leave|left|left
+lend|lent|lent
+let|let|let
+lie|lay|lain
+light|lit|lit
+lose|lost|lost
+make|made|made
+mean|meant|meant
+meet|met|met
+pay|paid|paid
+put|put|put
+read (reed)|read (red)|read (red)
+ride|rode|ridden
+ring|rang|rung
+rise|rose|risen
+run|ran|run
+say|said|said
+see|saw|seen
+sell|sold|sold
+send|sent|sent
+shine|shone|shone
+shoot|shot|shot
+show|showed|shown
+shut|shut|shut
+sing|sang|sung
+sit|sat|sat
+sleep|slept|slept
+smell|smelled/smelt|smelled/smelt
+speak|spoke|spoken
+spend|spent|spent
+stand|stood|stood
+steal|stole|stolen
+swim|swam|swum
+take|took|taken
+teach|taught|taught
+tear|tore|torn
+tell|told|told
+think|thought|thought
+throw|threw|thrown
+understand|understood|understood
+wake|woke|woken
+wear|wore|worn
+win|won|won
+write|wrote|written`.split("\n").map(v=>v.split("|"));
+// Fixed, non-alphabetical order preserves the same saved question IDs between visits.
+const practiceVerbs="say stand take sit buy win break sleep keep meet teach hear swim lose leave forget drive fly build speak make choose tell think bring wear be read ride do go give see send get fall catch come have drink write feel pay begin know learn run eat find wake".split(" ");
+const stripPronunciation=v=>v.replace(/\s*\([^)]*\)/g,"").trim();
+levels.push({
+ title:"Irregular verbs practice",icon:"14",focus:"Write V2 and V3",
+ rule:"Irregular verbs do not always take -ed in the past. Learn the three forms: the infinitive (V1), past simple (V2) and past participle (V3). Use V2 for past simple statements and have/has + V3 for the present perfect. Some forms are identical; some change.",
+ formula:"V1 → V2 (past simple) → V3 (past participle)",
+ examples:["go → went → gone","buy → bought → bought","cut → cut → cut"],
+ speak:"Take turns choosing an infinitive from the reference list and saying the other two forms without looking.",
+ q:practiceVerbs.map(v=>{
+  const row=verbs.find(r=>stripPronunciation(r[0])===v);
+  const a=row.slice(1).map(stripPronunciation);
+  return {type:"verb",p:"Infinitive: "+v,verb:v,a,e:v+" → "+a[0]+" → "+a[1]+(v==="get"?". In American English, gotten is also used as V3.":".")};
+ })
+});
+const KEY="present-perfect-quest-v1";
+const total=levels.reduce((n,l)=>n+l.q.length,0);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fresh(){return {level:0,index:0,answers:{}}}
+let state=fresh(), saved=true;
+try{
+ const s=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(s&&Number.isInteger(s.level)&&levels[s.level]&&Number.isInteger(s.index)&&s.index>=0&&s.index<=levels[s.level].q.length&&s.answers&&typeof s.answers==="object")state=s;
+}catch(e){saved=false}
+let draft="",tiles=[];
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));saved=true}catch(e){saved=false}
+ $("saveStatus").textContent=saved?"Progress saves on this device.":"Progress is not saved in this browser.";
+}
+const level=()=>levels[state.level];
+const key=(l=state.level,q=state.index)=>l+":"+q;
+function stat(l){const qs=levels[l].q;let checked=0,correct=0;qs.forEach((q,i)=>{const a=state.answers[key(l,i)];if(a){checked++;if(a.correct)correct++}});return{checked,correct,total:qs.length}}
+function norm(v){
+ return String(v).toLowerCase().replace(/’/g,"'").trim()
+ .replace(/\bhaven't\b/g,"have not").replace(/\bhasn't\b/g,"has not")
+ .replace(/\b([a-z]+)'ve\b/g,"$1 have").replace(/\b([a-z]+)'s\b/g,"$1 has")
+ .replace(/[.,?!]/g,"").replace(/\s+/g," ").trim();
+}
+function verbFormMatches(q,index,value){
+ const expected=q.a[index].split("/").map(v=>norm(v));
+ if(q.verb==="get"&&index===1)expected.push("gotten");
+ const actual=String(value??"").toLowerCase().trim().split(/\s*(?:\/|,|;|\bor\b|\band\b)\s*/).map(norm).filter(Boolean);
+ return actual.length>0&&actual.every(v=>expected.includes(v));
+}
+function accepts(q,a){if(q.type==="verb")return Array.isArray(a)&&a.length===2&&a.every((v,i)=>verbFormMatches(q,i,v));if(q.type==="order"&&q.words.includes("?")&&!/\?\s*$/.test(a))return false;return (Array.isArray(q.a)?q.a:[q.a]).some(v=>norm(v)===norm(a))}
+function answerText(q){return q.type==="verb"?q.a.join(" → "):(Array.isArray(q.a)?q.a:[q.a]).join(" / ")}
+function shuffle(arr,seed){const a=arr.slice();let x=(seed+1)*7919;for(let i=a.length-1;i>0;i--){x=(x*16807)%2147483647;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function showStats(){
+ const ss=levels.map((_,i)=>stat(i));$("score").textContent=ss.reduce((a,s)=>a+s.correct,0)+" / "+total;
+ $("completed").textContent=ss.filter(s=>s.correct===s.total).length+" / "+levels.length;
+ $("navProgress").textContent=ss.reduce((a,s)=>a+s.checked,0)+"/"+total;
+ const ls=ss[state.level];$("levelScore").textContent=ls.correct+" / "+ls.total+" correct";
+}
+function renderNav(){
+ $("missionNav").innerHTML=levels.map((l,i)=>{
+  const s=stat(i),done=s.correct===s.total;
+  return '<button class="mission '+(i===state.level?'active ':'')+(done?'complete':'')+'" data-level="'+i+'" '+(i===state.level?'aria-current="step"':'')+'><span class="n">'+(done?'✓':l.icon)+'</span><span class="mtext"><b>'+esc(l.title)+'</b><small>'+esc(l.focus)+'</small></span><span class="mcount">'+s.correct+'/'+s.total+'</span></button>';
+ }).join("");
+ $("missionNav").querySelectorAll("button").forEach(b=>b.onclick=()=>goLevel(+b.dataset.level));
+ $("mobileMission").innerHTML=levels.map((l,i)=>'<option value="'+i+'" '+(i===state.level?'selected':'')+'>'+l.icon+' — '+esc(l.title)+' ('+stat(i).correct+'/'+l.q.length+')</option>').join("");
+}
+function renderGrammar(){
+ const l=level();
+ $("stageLabel").textContent="Mission "+l.icon+" / "+levels.length+" · "+l.focus;
+ $("missionTitle").textContent=l.title;
+ $("grammarBody").innerHTML='<p>'+l.rule+'</p><div class="formula">'+esc(l.formula)+'</div><div class="examples">'+l.examples.map(e=>'<span class="example">'+esc(e)+'</span>').join("")+'</div>';
+}
+function render(){
+ showStats();renderNav();renderGrammar();renderChallenge();save();
+}
+function jump(i){state.index=Math.max(0,Math.min(i,level().q.length));draft="";tiles=[];render();window.scrollTo({top:0,behavior:"instant"})}
+function goLevel(n){
+ state.level=n; const q=levels[n].q;let i=q.findIndex((_,j)=>!state.answers[key(n,j)]);state.index=i===-1?q.length:i;draft="";tiles=[];render();window.scrollTo({top:0,behavior:"instant"});
+}
+function stepMarkup(){
+ if(level().q.length>25){
+  return '<div class="verbnav"><label for="jumpVerb">Jump to verb</label><select id="jumpVerb">'+level().q.map((q,i)=>{
+   const a=state.answers[key(state.level,i)];
+   return '<option value="'+i+'" '+(i===state.index?'selected':'')+'>'+(i+1)+' · '+esc(q.verb)+(a?(a.correct?' ✓':' · retry'):'')+'</option>';
+  }).join("")+(state.index===level().q.length?'<option value="'+level().q.length+'" selected>Results</option>':'')+'</select></div>';
+ }
+ return '<div class="steps" style="--step-count:'+level().q.length+'" aria-label="Question navigation">'+level().q.map((q,i)=>{
+ const a=state.answers[key(state.level,i)];
+ return '<button class="step '+(a?(a.correct?"done":"missed"):"")+(i===state.index?" current":"")+'" type="button" data-jump="'+i+'" title="Question '+(i+1)+(a?(a.correct?", correct":", incorrect"):", not answered")+'" aria-label="Question '+(i+1)+(a?(a.correct?", correct":", incorrect"):", not answered")+'" '+(i===state.index?'aria-current="step"':'')+'></button>';
+ }).join("")+'</div>'}
+function bindSteps(){
+ $("challenge").querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>jump(+b.dataset.jump));
+ if($("jumpVerb"))$("jumpVerb").onchange=e=>jump(+e.target.value);
+}
+function controlsMarkup(a,q){
+ const prev='<button class="button" id="prevQ" type="button" '+(state.index===0?'disabled':'')+'>← Previous</button>';
+ if(a)return '<div class="controls">'+prev+'<div class="controlgroup">'+(!a.correct?'<button class="button" id="retryQ" type="button">Try again</button>':'')+'<button class="button primary" id="nextQ" type="button">'+(state.index===level().q.length-1?'Mission results':'Next question')+' →</button></div></div>';
+ return '<div class="controls">'+prev+'<div class="controlgroup"><button class="ghost" id="skipQ" type="button">Skip</button><button class="button primary" id="checkQ" type="submit" disabled>Check answer</button></div></div>';
+}
+function wordOrderMarkup(q,a){
+ const pool=shuffle(q.words.map((w,i)=>({w,i})),state.level*97+state.index+27);
+ let sequence=tiles;
+ if(a && Array.isArray(a.tiles)){sequence=a.tiles.slice();const qm=q.words.indexOf("?");if(qm>=0&&sequence.length===q.words.length-1&&!sequence.includes(qm))sequence.push(qm);}
+ return '<div class="orderTools"><span class="answerlabel" style="margin:0">Build the sentence</span>'+(!a?'<button id="clearWords" type="button" class="textbtn">Clear</button>':'')+'</div><div class="sentence" aria-label="Your sentence">'+(sequence.length?sequence.map((i,n)=>'<button class="word" type="button" data-remove="'+n+'" '+(a?'disabled':'')+'>'+esc(q.words[i])+'</button>').join(""):'<span class="placeholder">Tap the words to place them here.</span>')+'</div><div class="wordbank" aria-label="Available words">'+pool.filter(t=>!sequence.includes(t.i)).map(t=>'<button class="word" type="button" data-word="'+t.i+'" '+(a?'disabled':'')+'>'+esc(t.w)+'</button>').join("")+'</div><p class="inputhint">'+(a?"Your sentence is shown above.":q.words.includes("?")?"Tap the words to build your question. Put the question mark at the end.":"Tap a word in your sentence to remove it. Punctuation is added automatically.")+'</p>';
+}
+function renderChallenge(){
+ const l=level(),idx=state.index;
+ if(idx>=l.q.length){showSummary();return}
+ const q=l.q[idx],a=state.answers[key()];
+ let area="";const type=q.type==="choice"?"Choose the answer":q.type==="fill"?"Fill the gap":q.type==="verb"?"Write both forms":"Word order";
+ if(q.type==="choice"){
+  const options=shuffle(q.o,state.level*410+idx+9);
+  area='<div class="choices">'+options.map((op,i)=>{
+   let cls=(!a&&draft===op)?"selected":a&&accepts(q,op)?"correct":a&&a.value===op?"wrong":"";
+   return '<button type="button" class="choice '+cls+'" data-choice="'+i+'" '+(a?'disabled':'aria-pressed="'+(draft===op)+'"')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(op)+'</span></button>';
+  }).join("")+'</div>';
+ }else if(q.type==="fill"){
+  area='<label class="answerlabel" for="answerInput">'+esc(q.h)+'</label><input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="fill '+(a?(a.correct?'correct':'wrong'):'')+'" value="'+esc(a?a.value:draft)+'" placeholder="Your answer…" '+(a?'disabled':'')+'><p class="inputhint">Full forms and common contractions are accepted.</p>';
+ }else if(q.type==="verb"){
+  const values=a?a.value:Array.isArray(draft)?draft:["",""];
+  area='<div class="verb-fields">'+["Past simple (V2)","Past participle (V3)"].map((label,i)=>{
+   const cls=a?(verbFormMatches(q,i,values[i])?"correct":"wrong"):"";
+   return '<div><label class="answerlabel" for="verbForm'+i+'">'+label+'</label><input id="verbForm'+i+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="fill '+cls+'" value="'+esc(values[i]||"")+'" placeholder="'+(i===0?"Second form…":"Third form…")+'" '+(a?'disabled':'')+'></div>';
+  }).join("")+'</div><p class="inputhint">'+(a?"Each field is marked separately. Both forms must be correct to earn a point.":"Write both forms. If a form has two accepted variants, you may enter either.")+'</p>';
+ }else area=wordOrderMarkup(q,a);
+ const feed=a?'<div class="feedback '+(a.correct?'good':'bad')+'" role="status"><b>'+(a.correct?'✓ Correct!':'Not quite. Correct answer: '+esc(answerText(q)))+'</b>'+esc(q.e)+(!a.correct&&q.type==="order"&&q.words.includes("?")&&!/\?\s*$/.test(a.value)?' Remember to put the question mark at the end.':'')+'</div>':'';
+ $("challenge").innerHTML='<form id="answerForm"><div class="questionhead"><span class="qnum">Question '+(idx+1)+' of '+l.q.length+'</span><span class="qkind">'+type+'</span></div>'+stepMarkup()+'<h3 class="prompt">'+esc(q.p).replace(/___/g,'<span class="blank">___</span>')+'</h3>'+area+feed+controlsMarkup(a,q)+'</form>';
+ const el=$("challenge");
+ bindSteps();
+ $("prevQ").onclick=()=>jump(idx-1);
+ if(a){
+  $("nextQ").onclick=()=>jump(idx+1);
+  if($("retryQ"))$("retryQ").onclick=()=>{delete state.answers[key()];draft="";tiles=[];render()};
+ }else{
+  $("skipQ").onclick=()=>jump(idx+1);
+  $("answerForm").onsubmit=e=>{e.preventDefault();check()};
+  if(q.type==="choice"){const opts=shuffle(q.o,state.level*410+idx+9);el.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{
+    draft=opts[+b.dataset.choice];el.querySelectorAll("[data-choice]").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-pressed",x===b)});updateCheck();
+  })}
+  else if(q.type==="fill"){
+   $("answerInput").oninput=e=>{draft=e.target.value;updateCheck()};
+  }else if(q.type==="verb"){
+   if(!Array.isArray(draft))draft=["",""];
+   [0,1].forEach(i=>$("verbForm"+i).oninput=e=>{draft[i]=e.target.value;updateCheck()});
+  }else{
+   el.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>{tiles.push(+b.dataset.word);renderChallenge()});
+   el.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{tiles.splice(+b.dataset.remove,1);renderChallenge()});
+   $("clearWords").onclick=()=>{tiles=[];renderChallenge()};
+  }
+  updateCheck();
+ }
+}
+function updateCheck(){const q=level().q[state.index];if(!q||!$("checkQ"))return;$("checkQ").disabled=q.type==="order"?tiles.length!==q.words.length:q.type==="verb"?!(Array.isArray(draft)&&draft.length===2&&draft.every(v=>v.trim())):!draft.trim()}
+function check(){
+ const q=level().q[state.index];if(!q||state.answers[key()]||$("checkQ")?.disabled)return;
+ const value=q.type==="order"?tiles.map(i=>q.words[i]).join(" "):q.type==="verb"?draft.map(v=>v.trim()):draft.trim();
+ const correct=accepts(q,value);
+ state.answers[key()]={value,correct,...(q.type==="order"?{tiles:tiles.slice()}:{})};
+ draft="";tiles=[];render();
+ if(correct&&stat(state.level).correct===level().q.length)celebrate();
+}
+function showSummary(){
+ const l=level(),s=stat(state.level),done=s.correct===s.total,all=levels.every((_,i)=>stat(i).correct===levels[i].q.length);
+ const next=state.level<levels.length-1;
+ $("challenge").innerHTML=stepMarkup()+'<div class="summary"><div class="seal" aria-hidden="true">'+(all?"★":done?"✓":"↗")+'</div><h3>'+(all?"Quest complete!":done?"Mission mastered!":s.checked===s.total?"Mission reviewed":"Keep going!")+'</h3><p>'+(all?"You have mastered every mission.":done?"Excellent work. You can move on or replay this mission.":s.checked===s.total?"Review the questions you missed and try them again.":"You can return to the questions you skipped.")+'</p><div class="summaryStats"><div><strong>'+s.correct+' / '+s.total+'</strong><span>Correct answers</span></div><div><strong>'+s.checked+' / '+s.total+'</strong><span>Questions checked</span></div></div><div class="summaryActions">'+(!done?'<button class="button primary" id="reviewMissed">Continue / retry missed</button>':'')+'<button class="button" id="replay">Replay mission</button>'+(next?'<button class="button '+(done?'primary':'')+'" id="nextMission">Next mission →</button>':'<button class="button gold" id="firstMission">Back to mission 1</button>')+'</div><div class="speech"><b>Bonus speaking challenge</b>'+esc(l.speak)+'</div></div>';
+ bindSteps();
+ if($("reviewMissed"))$("reviewMissed").onclick=()=>{
+  const idx=l.q.findIndex((_,i)=>!state.answers[key(state.level,i)]?.correct);
+  l.q.forEach((_,i)=>{if(state.answers[key(state.level,i)]?.correct===false)delete state.answers[key(state.level,i)]});jump(idx);
+ };
+ $("replay").onclick=()=>{if(s.checked&&!confirm("Clear this mission's answers and replay it?"))return;l.q.forEach((_,i)=>delete state.answers[key(state.level,i)]);jump(0)};
+ if($("nextMission"))$("nextMission").onclick=()=>goLevel(state.level+1);
+ if($("firstMission"))$("firstMission").onclick=()=>goLevel(0);
+}
+function celebrate(){
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("div");c.className="confetti";c.setAttribute("aria-hidden","true");for(let i=0;i<36;i++){let p=document.createElement("i");p.style.cssText="left:"+(i*29%100)+"%;background:"+["#f2c64f","#b8d95a","#10645c","#e8815c"][i%4]+";animation-delay:"+(i%9*.06)+"s;";c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),2400);
+}
+function renderVerbs(){
+ const query=$("verbSearch").value.toLowerCase().trim();
+ const list=verbs.filter(v=>v.some(form=>form.toLowerCase().includes(query)));
+ $("verbRows").innerHTML=list.length?list.map(v=>"<tr>"+v.map(t=>"<td>"+esc(t)+"</td>").join("")+"</tr>").join(""):'<tr><td colspan="3">No matching verbs.</td></tr>';
+ $("verbCount").textContent=list.length+" of "+verbs.length+" verbs • V3 is highlighted";
+ $("refscroll").scrollTop=0;
+}
+function openReference(){
+ if($("refpanel").open)return;
+ $("refpanel").showModal();
+ $("openRef").setAttribute("aria-expanded","true");
+ $("closeRef").focus();
+}
+function closeReference(){
+ if($("refpanel").open)$("refpanel").close();
+ $("openRef").setAttribute("aria-expanded","false");
+ $("openRef").focus();
+}
+$("verbSearch").oninput=renderVerbs;$("openRef").onclick=openReference;$("closeRef").onclick=closeReference;
+$("refpanel").addEventListener("close",()=>{$("openRef").setAttribute("aria-expanded","false");$("openRef").focus()});
+$("refpanel").addEventListener("click",e=>{if(e.target===$("refpanel")){const r=$("refpanel").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeReference()}});
+$("mobileMission").onchange=e=>goLevel(+e.target.value);
+$("resetAll").onclick=()=>{if(confirm("Clear every answer and restart the game?")){state=fresh();draft="";tiles=[];render();window.scrollTo({top:0,behavior:"instant"})}};
+renderVerbs();render();
+</script>
+</body></html>
